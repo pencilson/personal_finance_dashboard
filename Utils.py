@@ -176,7 +176,10 @@ def round_to_50 (amount, base =50000): #Base will default to 50 if don't pass ba
     return math.ceil(amount/base)*base #Round up
     
 
-def privacy_toggle():
+def privacy_toggle(is_demo = False):
+    if is_demo :
+        return False
+    
     if "privacy" not in st.session_state :
         st.session_state.privacy = True
     st.session_state.privacy = st.sidebar.checkbox(
@@ -187,7 +190,7 @@ def privacy_toggle():
 def get_sidebar_single(df, is_demo = False):
     st.sidebar.title("Menu")
 
-    use_demo = privacy_toggle() and not is_demo
+    use_demo = privacy_toggle(is_demo)
 
     if use_demo:
         df, factor = scale_data(df)

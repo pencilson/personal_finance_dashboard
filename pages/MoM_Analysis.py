@@ -20,7 +20,7 @@ df, is_demo = get_data()
 if is_demo:
     st.sidebar.warning("Demo - DATA IS NOT REAL")
 
-if privacy_toggle() and not is_demo:
+if privacy_toggle(is_demo):
     df, factor = scale_data(df)
 
 
@@ -106,8 +106,15 @@ st.plotly_chart(fig_cat, use_container_width=True)
 
 st.subheader("Monthly Summary")
 
+summary = monthly_category[["Month","Total","Change","Change %"]]
+
+styled = summary.style.map(
+    lambda v: "" if pd.isna(v) else color_value(v, "decrease"),
+    subset=["Change", "Change %"],
+)
+
 st.dataframe(
-    monthly_category[["Month","Total","Change","Change %"]],
+    styled,
     use_container_width=True,
     hide_index=True,
     column_config={
